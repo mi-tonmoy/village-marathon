@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>রেজিস্ট্রেশন | বাংলাদেশ ম্যারাথন ২০২৬</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-running"></i>
+                <span>বাংলাদেশ ম্যারাথন</span>
+            </div>
+            <nav class="nav" id="nav">
+                <a href="index.html">হোম</a>
+                <a href="index.html#about">সম্পর্কে</a>
+                <a href="index.html#schedule">সূচি</a>
+                <a href="index.html#categories">ক্যাটাগরি</a>
+                <a href="register.html" class="btn-register active">রেজিস্ট্রেশন</a>
+            </nav>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Registration Section -->
+    <section class="register-section">
+        <div class="container">
+            <div class="register-wrapper">
+                <div class="register-header">
+                    <h1>ম্যারাথন রেজিস্ট্রেশন</h1>
+                    <p>নিচের ফর্মটি পূরণ করে আপনার আসন নিশ্চিত করুন</p>
+                </div>
+
+                <!-- Progress Steps -->
+                <div class="progress-steps">
+                    <div class="step active" id="step1-indicator">
+                        <div class="step-num">১</div>
+                        <span>তথ্য</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" id="step2-indicator">
+                        <div class="step-num">২</div>
+                        <span>পেমেন্ট</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" id="step3-indicator">
+                        <div class="step-num">৩</div>
+                        <span>সম্পন্ন</span>
+                    </div>
+                </div>
+
+                <!-- Step 1: Form -->
+                <div class="form-step active" id="step1">
+                    <form id="registrationForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="fullName">পূর্ণ নাম <span>*</span></label>
+                                <input type="text" id="fullName" name="fullName" required placeholder="আপনার পূর্ণ নাম লিখুন">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">মোবাইল নম্বর <span>*</span></label>
+                                <input type="tel" id="phone" name="phone" required placeholder="01XXXXXXXXX" pattern="01[3-9][0-9]{8}">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">ইমেইল</label>
+                                <input type="email" id="email" name="email" placeholder="example@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="nid">জাতীয় পরিচয়পত্র / পাসপোর্ট নম্বর <span>*</span></label>
+                                <input type="text" id="nid" name="nid" required placeholder="NID বা পাসপোর্ট নম্বর">
+                            </div>
+                            <div class="form-group">
+                                <label for="gender">লিঙ্গ <span>*</span></label>
+                                <select id="gender" name="gender" required>
+                                    <option value="">নির্বাচন করুন</option>
+                                    <option value="male">পুরুষ</option>
+                                    <option value="female">মহিলা</option>
+                                    <option value="other">অন্যান্য</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="dob">জন্ম তারিখ <span>*</span></label>
+                                <input type="date" id="dob" name="dob" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="category">ক্যাটাগরি <span>*</span></label>
+                                <select id="category" name="category" required>
+                                    <option value="">নির্বাচন করুন</option>
+                                    <option value="full" data-price="2500">ফুল ম্যারাথন (৪২.২ কিমি) - ৳২,৫০০</option>
+                                    <option value="half" data-price="1800">হাফ ম্যারাথন (২১.১ কিমি) - ৳১,৮০০</option>
+                                    <option value="10k" data-price="1200">১০ কিমি রান - ৳১,২০০</option>
+                                    <option value="5k" data-price="800">৫ কিমি ফান রান - ৳৮০০</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="tshirt">টি-শার্ট সাইজ <span>*</span></label>
+                                <select id="tshirt" name="tshirt" required>
+                                    <option value="">নির্বাচন করুন</option>
+                                    <option value="S">S</option>
+                                    <option value="M">M</option>
+                                    <option value="L">L</option>
+                                    <option value="XL">XL</option>
+                                    <option value="XXL">XXL</option>
+                                </select>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="address">ঠিকানা</label>
+                                <textarea id="address" name="address" rows="2" placeholder="আপনার বর্তমান ঠিকানা"></textarea>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="emergency">জরুরি যোগাযোগের নম্বর</label>
+                                <input type="tel" id="emergency" name="emergency" placeholder="01XXXXXXXXX">
+                            </div>
+                        </div>
+
+                        <div class="terms">
+                            <label>
+                                <input type="checkbox" id="terms" required>
+                                আমি <a href="#" onclick="alert('শর্তাবলী: অংশগ্রহণকারী নিজ দায়িত্বে দৌড়াবেন। আয়োজক কোনো দুর্ঘটনার জন্য দায়ী নয়।'); return false;">শর্তাবলী</a> ও নিয়মাবলী পড়েছি এবং সম্মত আছি।
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary btn-block">
+                                পরবর্তী ধাপ: পেমেন্ট <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Step 2: Payment -->
+                <div class="form-step" id="step2">
+                    <div class="payment-summary">
+                        <h3>পেমেন্ট সামারি</h3>
+                        <div class="summary-details" id="summaryDetails">
+                            <!-- Filled by JS -->
+                        </div>
+                        <div class="amount-box">
+                            <span>মোট পরিশোধযোগ্য</span>
+                            <strong id="totalAmount">৳ ০</strong>
+                        </div>
+                    </div>
+
+                    <div class="payment-methods">
+                        <h3>পেমেন্ট পদ্ধতি নির্বাচন করুন</h3>
+                        <div class="method-cards">
+                            <div class="method-card selected" data-method="bkash">
+                                <img src="https://www.bkash.com/sites/all/themes/bkash/logo.png" alt="bKash" onerror="this.style.display='none'">
+                                <div class="method-info">
+                                    <strong>বিকাশ</strong>
+                                    <span>টেস্ট মোড</span>
+                                </div>
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bkash-test-info">
+                        <div class="info-box">
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <strong>টেস্ট মোড চালু আছে</strong>
+                                <p>এটি একটি ডেমো পেমেন্ট। কোনো আসল টাকা কাটা হবে না।</p>
+                                <p class="test-creds">টেস্ট ওয়ালেট: <code>01770618575</code> | PIN: <code>12121</code> | OTP: <code>123456</code></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions payment-actions">
+                        <button type="button" class="btn-outline" id="backToForm">
+                            <i class="fas fa-arrow-left"></i> ফিরে যান
+                        </button>
+                        <button type="button" class="btn-primary" id="payWithBkash">
+                            <i class="fas fa-mobile-alt"></i> বিকাশ দিয়ে পেমেন্ট করুন
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Success -->
+                <div class="form-step" id="step3">
+                    <div class="success-box">
+                        <div class="success-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h2>রেজিস্ট্রেশন সফল হয়েছে!</h2>
+                        <p>আপনার পেমেন্ট সফলভাবে সম্পন্ন হয়েছে।</p>
+                        
+                        <div class="success-details" id="successDetails">
+                            <!-- Filled by JS -->
+                        </div>
+
+                        <div class="success-actions">
+                            <a href="index.html" class="btn-primary">হোমে ফিরে যান</a>
+                            <button class="btn-outline" onclick="window.print()">
+                                <i class="fas fa-print"></i> প্রিন্ট করুন
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- bKash Modal (Test Simulation) -->
+    <div class="modal" id="bkashModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <img src="https://www.bkash.com/sites/all/themes/bkash/logo.png" alt="bKash" class="bkash-logo" onerror="this.outerHTML='<strong style=color:#e2136e>bKash</strong>'">
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; ২০২৬ বাংলাদেশ ম্যারাথন। সর্বস্বত্ব সংরক্ষিত। | টেস্ট মোড</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/register.js"></script>
+</body>
+</html>

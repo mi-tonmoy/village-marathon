@@ -1,0 +1,111 @@
+@extends('layouts.site')
+
+@section('title', 'যোগাযোগ')
+@section('meta_description', 'ভিলেজ ম্যারাথন আয়োজকদের সাথে যোগাযোগ করুন — ইমেইল, ফোন ও ঠিকানা।')
+
+@section('content')
+    @php
+        $settings = app(\App\Services\SettingService::class);
+        $contactEmail = $settings->get('contact_email', config('marathon.contact.email'));
+        $contactPhone = $settings->get('contact_phone', config('marathon.contact.phone'));
+        $contactAddress = $settings->get('contact_address', config('marathon.contact.address'));
+    @endphp
+
+    <section class="bg-soft">
+        <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+            <x-ui.section-title eyebrow="যোগাযোগ" title="আমাদের সাথে যোগাযোগ করুন"
+                subtitle="যেকোনো প্রশ্ন, পরামর্শ বা সহযোগিতার জন্য আমাদের লিখুন।" />
+        </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div class="grid gap-8 lg:grid-cols-[1fr_1.4fr]">
+            <div class="space-y-4">
+                <div class="reveal flex items-start gap-4 rounded-2xl border border-line bg-white p-5">
+                    <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-lightgreen text-primary">
+                        <x-ui.icon name="map-pin" class="h-6 w-6" />
+                    </span>
+                    <div>
+                        <p class="text-sm font-semibold text-ink">ঠিকানা</p>
+                        <p class="mt-1 text-sm text-muted">{{ $contactAddress }}</p>
+                    </div>
+                </div>
+                <div class="reveal flex items-start gap-4 rounded-2xl border border-line bg-white p-5">
+                    <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-lightgreen text-primary">
+                        <x-ui.icon name="mail" class="h-6 w-6" />
+                    </span>
+                    <div>
+                        <p class="text-sm font-semibold text-ink">ইমেইল</p>
+                        <a href="mailto:{{ $contactEmail }}" class="mt-1 block text-sm text-action hover:text-primary">{{ $contactEmail }}</a>
+                    </div>
+                </div>
+                <div class="reveal flex items-start gap-4 rounded-2xl border border-line bg-white p-5">
+                    <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-lightgreen text-primary">
+                        <x-ui.icon name="phone" class="h-6 w-6" />
+                    </span>
+                    <div>
+                        <p class="text-sm font-semibold text-ink">ফোন</p>
+                        <a href="tel:{{ preg_replace('/\s+/', '', $contactPhone) }}" class="mt-1 block text-sm text-action hover:text-primary">{{ $contactPhone }}</a>
+                    </div>
+                </div>
+                <div class="reveal rounded-2xl bg-primary p-6 text-white">
+                    <p class="flex items-center gap-2 text-sm font-semibold text-accent">
+                        <x-ui.icon name="clock" class="h-4 w-4" /> যোগাযোগের সময়
+                    </p>
+                    <p class="mt-2 text-sm text-white/80">প্রতিদিন সকাল ৯টা – রাত ৮টা</p>
+                    <p class="mt-4 text-sm text-white/70">রেজিস্ট্রেশন সংক্রান্ত জরুরি সহায়তার জন্য ফোন করুন।</p>
+                </div>
+            </div>
+
+            <div class="reveal">
+                <x-ui.card>
+                    <h2 class="text-xl font-bold text-primary">বার্তা পাঠান</h2>
+                    <p class="mt-1 text-sm text-muted">নিচের ফর্মটি পূরণ করুন, আমরা শীঘ্রই যোগাযোগ করব।</p>
+
+                    <form method="POST" action="{{ route('contact.store') }}" class="mt-6 space-y-5">
+                        @csrf
+                        <div class="hidden" aria-hidden="true">
+                            <label for="website">Website</label>
+                            <input id="website" type="text" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+
+                        <div class="grid gap-5 sm:grid-cols-2">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-ink">নাম <span class="text-red-500">*</span></label>
+                                <input id="name" name="name" type="text" value="{{ old('name') }}" required
+                                       class="mt-1.5 w-full rounded-xl border {{ $errors->has('name') ? 'border-red-400' : 'border-line' }} bg-white px-4 py-2.5 text-sm focus:border-action focus:ring-2 focus:ring-action/20">
+                                @error('name') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-ink">ইমেইল <span class="text-red-500">*</span></label>
+                                <input id="email" name="email" type="email" value="{{ old('email') }}" required
+                                       class="mt-1.5 w-full rounded-xl border {{ $errors->has('email') ? 'border-red-400' : 'border-line' }} bg-white px-4 py-2.5 text-sm focus:border-action focus:ring-2 focus:ring-action/20">
+                                @error('email') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-sm font-medium text-ink">মোবাইল নম্বর</label>
+                                <input id="phone" name="phone" type="tel" value="{{ old('phone') }}" placeholder="01XXXXXXXXX"
+                                       class="mt-1.5 w-full rounded-xl border {{ $errors->has('phone') ? 'border-red-400' : 'border-line' }} bg-white px-4 py-2.5 text-sm focus:border-action focus:ring-2 focus:ring-action/20">
+                                @error('phone') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                            </div>
+                            <div>
+                                <label for="subject" class="block text-sm font-medium text-ink">বিষয়</label>
+                                <input id="subject" name="subject" type="text" value="{{ old('subject') }}"
+                                       class="mt-1.5 w-full rounded-xl border border-line bg-white px-4 py-2.5 text-sm focus:border-action focus:ring-2 focus:ring-action/20">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-ink">বার্তা <span class="text-red-500">*</span></label>
+                            <textarea id="message" name="message" rows="5" required
+                                      class="mt-1.5 w-full rounded-xl border {{ $errors->has('message') ? 'border-red-400' : 'border-line' }} bg-white px-4 py-2.5 text-sm focus:border-action focus:ring-2 focus:ring-action/20">{{ old('message') }}</textarea>
+                            @error('message') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                        </div>
+
+                        <x-ui.button type="submit" icon="send" class="w-full sm:w-auto">বার্তা পাঠান</x-ui.button>
+                    </form>
+                </x-ui.card>
+            </div>
+        </div>
+    </section>
+@endsection

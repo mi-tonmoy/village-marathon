@@ -1,0 +1,114 @@
+@extends('layouts.site')
+
+@section('title', 'রেজিস্ট্রেশন স্ট্যাটাস')
+@section('meta_description', 'আপনার মোবাইল নম্বর দিয়ে ভিলেজ ম্যারাথন নিবন্ধনের অবস্থা ও BIB নম্বর দেখুন।')
+
+@section('content')
+    <section class="bg-soft">
+        <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+            <x-ui.section-title eyebrow="স্ট্যাটাস লুকআপ" title="রেজিস্ট্রেশন স্ট্যাটাস দেখুন"
+                subtitle="মোবাইল নম্বর দিয়ে পেমেন্টের অবস্থা এবং BIB নম্বর জানুন।" />
+        </div>
+    </section>
+
+    <section class="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:py-14">
+        <x-ui.card>
+            <form method="POST" action="{{ route('status.lookup') }}" class="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
+                @csrf
+                <div class="hidden" aria-hidden="true">
+                    <label for="website">Website</label>
+                    <input id="website" type="text" name="website" tabindex="-1" autocomplete="off">
+                </div>
+                <div>
+                    <label for="phone" class="block text-sm font-medium text-ink">মোবাইল নম্বর</label>
+                    <input id="phone" name="phone" type="tel" value="{{ old('phone') }}" placeholder="01XXXXXXXXX" required
+                           class="mt-1.5 w-full rounded-xl border {{ $errors->has('phone') ? 'border-red-400' : 'border-line' }} bg-white px-4 py-2.5 text-sm focus:border-action focus:ring-2 focus:ring-action/20">
+                    @error('phone') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                </div>
+                <x-ui.button type="submit" icon="search" class="h-[42px]">খুঁজুন</x-ui.button>
+            </form>
+        </x-ui.card>
+
+        @if ($registration)
+            @php $status = $registration->payment_status; @endphp
+            <x-ui.card class="mt-6">
+                <div class="flex flex-col items-start justify-between gap-3 border-b border-line pb-4 sm:flex-row sm:items-center">
+                    <div class="flex items-center gap-2">
+                        <x-ui.icon name="calendar" class="h-4 w-4 text-action shrink-0" />
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wide text-primary/70">ইভেন্ট বছর</p>
+                            <p class="font-en text-lg font-bold text-primary">{{ bangla_number($registration->event_year) }}</p>
+                        </div>
+                    </div>
+                    <x-ui.badge :status="$status" />
+                </div>
+
+                <dl class="mt-5 grid gap-3 sm:grid-cols-2">
+                    <div class="flex items-start gap-3 rounded-xl bg-soft p-4">
+                        <x-ui.icon name="user" class="mt-0.5 h-5 w-5 shrink-0 text-action" />
+                        <div>
+                            <dt class="text-xs font-semibold uppercase tracking-wide text-muted">নাম</dt>
+                            <dd class="mt-0.5 font-semibold text-ink">{{ $registration->full_name }}</dd>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3 rounded-xl bg-soft p-4">
+                        <x-ui.icon name="flag" class="mt-0.5 h-5 w-5 shrink-0 text-action" />
+                        <div>
+                            <dt class="text-xs font-semibold uppercase tracking-wide text-muted">রেস ক্যাটাগরি</dt>
+                            <dd class="mt-0.5 font-semibold text-ink">{{ $registration->raceCategory?->name_bn }}</dd>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3 rounded-xl bg-soft p-4">
+                        <x-ui.icon name="credit-card" class="mt-0.5 h-5 w-5 shrink-0 text-action" />
+                        <div>
+                            <dt class="text-xs font-semibold uppercase tracking-wide text-muted">রেজিস্ট্রেশন ফি</dt>
+                            <dd class="mt-0.5 font-semibold text-ink">{{ taka($registration->amount) }}</dd>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3 rounded-xl bg-soft p-4">
+                        <x-ui.icon name="clock" class="mt-0.5 h-5 w-5 shrink-0 text-action" />
+                        <div>
+                            <dt class="text-xs font-semibold uppercase tracking-wide text-muted">জমা দেওয়ার তারিখ</dt>
+                            <dd class="mt-0.5 font-semibold text-ink">{{ bangla_date($registration->created_at) }}</dd>
+                        </div>
+                    </div>
+                </dl>
+
+                @if ($status === 'approved')
+                    <div class="mt-6 rounded-2xl border border-action/30 bg-lightgreen p-6 text-center">
+                        <p class="text-xs font-semibold uppercase tracking-wide text-primary/70">আপনার BIB নম্বর</p>
+                        @if ($registration->bib_number)
+                            <p class="mt-2 font-en text-4xl font-extrabold tracking-[0.3em] text-primary">{{ $registration->bib_number }}</p>
+                            <p class="mt-2 text-xs text-muted">BIB নম্বর আপনার ইমেইলেও পাঠানো হয়েছে।</p>
+                        @else
+                            <p class="mt-2 text-sm font-semibold text-primary">আপনার পেমেন্ট অনুমোদিত। শীঘ্রই BIB নম্বর ইমেইলে পাঠানো হবে।</p>
+                        @endif
+                    </div>
+                @elseif ($status === 'pending')
+                    <div class="mt-6 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-800">
+                        <x-ui.icon name="clock" class="mt-0.5 h-5 w-5 shrink-0" />
+                        <p>আপনার পেমেন্ট যাচাই চলছে। সাধারণত ২৪–৪৮ ঘণ্টার মধ্যে অনুমোদন সম্পন্ন হয়। অনুগ্রহ করে অপেক্ষা করুন।</p>
+                    </div>
+                @else
+                    <div class="mt-6 flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-700">
+                        <x-ui.icon name="alert-triangle" class="mt-0.5 h-5 w-5 shrink-0" />
+                        <div>
+                            <p class="font-semibold">আপনার পেমেন্ট বাতিল করা হয়েছে।</p>
+                            @if ($registration->rejection_reason)
+                                <p class="mt-1">কারণ: {{ $registration->rejection_reason }}</p>
+                            @endif
+                            <p class="mt-2">সহায়তার জন্য <a href="{{ route('contact') }}" class="font-semibold underline">যোগাযোগ করুন</a>।</p>
+                        </div>
+                    </div>
+                @endif
+            </x-ui.card>
+        @endif
+
+        <div class="mt-6 rounded-2xl border border-line bg-soft p-5 text-sm text-muted">
+            <p class="flex items-start gap-2">
+                <x-ui.icon name="info" class="mt-0.5 h-4 w-4 shrink-0 text-action" />
+                নিবন্ধনের সময় যে মোবাইল নম্বর দিয়েছিলেন সেটি দিয়ে খুঁজুন। তারপরও বিস্তারিত না পেলে আমাদের সাথে যোগাযোগ করুন।
+            </p>
+        </div>
+    </section>
+@endsection
