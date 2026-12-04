@@ -78,21 +78,21 @@ class RegistrationService
                 $data['payment_screenshot_path'] = $data['payment_screenshot']->store('payment-screenshots', 'public');
             }
 
-        unset($data['payment_screenshot']);
+            unset($data['payment_screenshot']);
 
-        // Allow re-registration after soft-delete: force-delete any soft-deleted
-        // registration sharing this phone or email in the same year so the DB
-        // unique constraint (phone+year / email+year) does not block the insert.
-        Registration::withTrashed()
-            ->where('event_year', $year)
-            ->whereNotNull('deleted_at')
-            ->where(function ($q) use ($data) {
-                $q->where('phone', $data['phone'])
-                  ->orWhere('email', $data['email']);
-            })
-            ->forceDelete();
+            // Allow re-registration after soft-delete: force-delete any soft-deleted
+            // registration sharing this phone or email in the same year so the DB
+            // unique constraint (phone+year / email+year) does not block the insert.
+            Registration::withTrashed()
+                ->where('event_year', $year)
+                ->whereNotNull('deleted_at')
+                ->where(function ($q) use ($data) {
+                    $q->where('phone', $data['phone'])
+                        ->orWhere('email', $data['email']);
+                })
+                ->forceDelete();
 
-        return Registration::create($data);
+            return Registration::create($data);
         }, 3);
     }
 

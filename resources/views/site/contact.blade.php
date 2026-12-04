@@ -104,8 +104,91 @@
 
                         <x-ui.button type="submit" icon="send" class="w-full sm:w-auto">বার্তা পাঠান</x-ui.button>
                     </form>
+
+                    <div id="contact-result" class="mt-6 hidden"></div>
                 </x-ui.card>
             </div>
         </div>
     </section>
+
+    <script>
+        (function () {
+            var ICON = {
+                check: '<svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>'
+            };
+
+            var form = document.querySelector('form[action*="/contact"]');
+            var result = document.getElementById('contact-result');
+
+            if (!form || !result) return;
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                result.innerHTML = '';
+                result.classList.add('hidden');
+
+                var btn = form.querySelector('button[type="submit"]');
+                var orig = btn.innerHTML;
+                btn.disabled = true;
+                btn.innerHTML = 'পাঠানো হচ্ছে...';
+
+                var formData = new FormData(form);
+
+                fetch(form.action, {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                    },
+                    body: formData
+                })
+                .then(function (res) { return res.json(); })
+                .then(function (data) {
+                    if (data.success) {
+                        form.reset();
+                        result.innerHTML = [
+                            '<div class="rounded-2xl bg-lightgreen p-5 shadow-sm">',
+                            '<div class="flex items-center gap-3">',
+                            '<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-action text-white mt-0.5">',
+                            ICON.check,
+                            '</span>',
+                            '<p class="text-sm text-primary font-medium">' + data.message + '</p>',
+                            '</div>',
+                            '</div>'
+                        ].join('');
+                    } else {
+                        result.innerHTML = [
+                            '<div class="rounded-2xl bg-red-50 p-5 shadow-sm border border-red-200">',
+                            '<div class="flex items-center gap-3">',
+                            '<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-red-500 text-white mt-0.5">',
+                            '<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>',
+                            '</span>',
+                            '<p class="text-sm text-red-800 font-medium">বার্তা পাঠাতে সমস্যা হচ্ছে। পরে আবার চেষ্টা করুন।</p>',
+                            '</div>',
+                            '</div>'
+                        ].join('');
+                    }
+                    result.classList.remove('hidden');
+                })
+                .catch(function () {
+                    result.innerHTML = [
+                        '<div class="rounded-2xl bg-red-50 p-5 shadow-sm border border-red-200">',
+                        '<div class="flex items-start gap-3">',
+                        '<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-red-500 text-white mt-0.5">',
+                        '<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>',
+                        '</span>',
+                        '<p class="text-sm text-red-800 font-medium">সার্ভারের সাথে সংযোগের সমস্যা হচ্ছে। পরে আবার চেষ্টা করুন।</p>',
+                        '</div>',
+                        '</div>'
+                    ].join('');
+                    result.classList.remove('hidden');
+                })
+                .finally(function () {
+                    btn.disabled = false;
+                    btn.innerHTML = orig;
+                });
+            });
+        })();
+    </script>
 @endsection
