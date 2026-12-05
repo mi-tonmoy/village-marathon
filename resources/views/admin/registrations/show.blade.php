@@ -87,9 +87,10 @@
                     </dl>
 
                     @if ($registration->payment_screenshot_path)
-                        <a href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($registration->payment_screenshot_path) }}" target="_blank"
+                        <?php $screenshotUrl = '/storage/' . $registration->payment_screenshot_path; ?>
+                        <a href="{{ $screenshotUrl }}" target="_blank"
                            class="mt-4 block overflow-hidden rounded-xl border border-line">
-                            <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($registration->payment_screenshot_path) }}" alt="পেমেন্ট স্ক্রিনশট" class="max-h-64 w-full object-cover">
+                            <img src="{{ $screenshotUrl }}" alt="পেমেন্ট স্ক্রিনশট" class="max-h-64 w-full object-cover">
                         </a>
                     @endif
                 </x-ui.card>
