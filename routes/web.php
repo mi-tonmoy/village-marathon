@@ -16,6 +16,7 @@ use App\Http\Controllers\Site\HomeController;
 use App\Http\Controllers\Site\RegistrationController;
 use App\Http\Controllers\Site\StatusController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 
 /*
 |--------------------------------------------------------------------------
@@ -97,3 +98,21 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::post('admins', [AdminUserController::class, 'store'])->name('admins.store');
     Route::delete('admins/{user}', [AdminUserController::class, 'destroy'])->name('admins.destroy');
 });
+
+/*
+|--------------------------------------------------------------------------
+| Public file serving (fallback when public/storage symlink is missing)
+|--------------------------------------------------------------------------
+| Gallery images and payment screenshots are stored on the public disk
+| (storage/app/public/...) and referenced via APP_URL/storage/.... This
+| route serves them directly from storage when the public/storage symlink
+| cannot be created on shared hosting.
+*/
+Route::get('/storage/{path}', function (string $path) {
+    $fullPath = Storage::disk('public')->path($path);
+    if (! is_file($fullPath)) {
+        abort(404);
+    }
+
+    return response()->file($fullPath);
+})->where('path', '.*')->name('storage.serve');
