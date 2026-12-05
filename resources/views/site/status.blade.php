@@ -153,6 +153,13 @@
                 })
                 .then(function (res) { return res.json(); })
                 .then(function (data) {
+                    // Extract error message from Laravel validation or custom format
+                    var errMsg = data.error || data.message || 'দুঃখিত, কিছু সমস্যা হচ্ছে। পরে আবার চেষ্টা করুন।';
+                    if (data.errors) {
+                        var firstKey = Object.keys(data.errors)[0];
+                        errMsg = data.errors[firstKey][0];
+                    }
+
                     if (data.success) {
                         result.innerHTML = [
                             '<div class="rounded-2xl border border-action/30 bg-lightgreen p-5 shadow-sm">',
@@ -197,7 +204,7 @@
                             '<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-red-600 text-white">',
                             ICON.alert,
                             '</span>',
-                            '<p class="text-sm text-red-800 font-medium">' + data.error + '</p>',
+                            '<p class="text-sm text-red-800 font-medium">' + errMsg + '</p>',
                             '</div>',
                             '</div>'
                         ].join('');

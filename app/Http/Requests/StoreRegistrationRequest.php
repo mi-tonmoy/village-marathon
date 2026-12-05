@@ -42,7 +42,7 @@ class StoreRegistrationRequest extends FormRequest
         return [
             'full_name.required' => 'আপনার পূর্ণ নাম লিখুন।',
             'phone.required' => 'মোবাইল নম্বর লিখুন।',
-            'phone.regex' => 'সঠিক ১১ ডিজিটের মোবাইল নম্বর লিখুন (যেমন: 017XXXXXXXX)।',
+            'phone.regex' => 'সঠিক মোবাইল নম্বর লিখুন।',
             'phone.unique' => 'এই মোবাইল নম্বর দিয়ে ইতিমধ্যে নিবন্ধন করা হয়েছে।',
             'email.required' => 'ইমেইল ঠিকানা লিখুন।',
             'email.email' => 'সঠিক ইমেইল ঠিকানা লিখুন।',
